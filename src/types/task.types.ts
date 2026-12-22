@@ -1,13 +1,18 @@
 export interface Task {
-  id: number
+  id: string
   title: string
   desc: string
-  status: string
+  status: TaskStatus
   createdAt: Date
   createdBy: string
-  priority: string
-  tag: string
-  type: string
+  priority: TaskPriority
+  tag: TaskTag
+  type: TaskType
   effort?: string
   updatedAt?: Date
 }
+
+export type TaskStatus = 'todo' | 'in-progress' | 'done'
+export type TaskPriority = 'low' | 'medium' | 'high'
+export type TaskType = 'feature' | 'bug' | 'improvement'
+export type TaskTag = 'marketing' | 'development' | 'personal'

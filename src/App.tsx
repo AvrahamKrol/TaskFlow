@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate } from 'react-router'
+import { Routes, Route } from 'react-router-dom'
 
 import { AppHeader } from './cmps/AppHeader.tsx'
 import { Dashboard } from './pages/Dashboard.tsx'
@@ -11,21 +11,23 @@ import { TaskEdit } from './pages/TaskEdit.tsx'
 import { AppFooter } from './cmps/AppFooter.tsx'
 
 function App() {
-  ;<div className="main-container">
-    <AppHeader />
-    <main>
-      <Routes>
-        <Route path="" element={<Dashboard />} />
-        <Route path="task" element={<TaskList />} />
-        <Route path="task/:taskId" element={<TaskDetails />} />
-        <Route path="task/add" element={<TaskEdit />} />
-        <Route path="task/:taskId/edit" element={<TaskEdit />} />
+  return (
+    <div className="main-container">
+      <AppHeader />
+      <main>
+        <Routes>
+          <Route path="" element={<Dashboard />} />
+          <Route path="tasks" element={<TaskList />} />
+          <Route path="tasks/:taskId" element={<TaskDetails />} />
+          <Route path="tasks/new" element={<TaskEdit />} />
+          <Route path="tasks/:taskId/edit" element={<TaskEdit />} />
 
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-    </main>
-    <AppFooter />
-  </div>
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      <AppFooter />
+    </div>
+  )
 }
 
 export default App
