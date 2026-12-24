@@ -3,7 +3,7 @@ import { saveToStorage, loadFromStorage } from './util.service.js'
 
 const STORAGE_KEY = 'tasks'
 
-export const taskService = {
+export const tasksService = {
   getTasks,
   getTaskById,
   addTask,

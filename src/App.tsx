@@ -1,14 +1,16 @@
 import { Routes, Route } from 'react-router-dom'
 
-import { AppHeader } from './cmps/AppHeader.tsx'
-import { Dashboard } from './pages/Dashboard.tsx'
-import { TaskDetails } from './pages/TaskDetails.tsx'
+//?Pages
 import { TaskList } from './pages/TaskList.tsx'
-
-import './assets/styles/main.css'
+import { TaskDetails } from './pages/TaskDetails.tsx'
+import { Dashboard } from './pages/Dashboard.tsx'
 import { NotFound } from './pages/NotFound.tsx'
 import { TaskEdit } from './pages/TaskEdit.tsx'
+//?Components
+import { AppHeader } from './cmps/AppHeader.tsx'
 import { AppFooter } from './cmps/AppFooter.tsx'
+
+import './assets/styles/main.css'
 
 function App() {
   return (
