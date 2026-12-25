@@ -7,12 +7,11 @@ interface TasksProviderProps {
 }
 
 export function TasksProvider({ children }: TasksProviderProps) {
-  const { tasks, setTasks, loadTasks, addTask, updateTask, removeTask } =
-    useTasks()
+  const { tasks, loadTasks, addTask, updateTask, removeTask } = useTasks()
 
   return (
     <TasksContext.Provider
-      value={{ tasks, setTasks, loadTasks, addTask, removeTask, updateTask }}
+      value={{ tasks, loadTasks, addTask, removeTask, updateTask }}
     >
       {children}
     </TasksContext.Provider>

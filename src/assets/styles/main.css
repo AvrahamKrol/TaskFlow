@@ -1,1 +1,9 @@
 @import "tailwindcss";
+
+@import 'layout.css';
+@import 'var.css';
+@import 'basic.css';
+
+/* Cmps */
+@import 'cmps/AppHeader.css';
+@import 'cmps/TaskList.css';

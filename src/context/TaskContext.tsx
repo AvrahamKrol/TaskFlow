@@ -3,10 +3,10 @@ import type { Task } from '../types/task.types'
 
 interface TasksContextValue {
   tasks: Task[]
-  setTasks: React.Dispatch<React.SetStateAction<Task[]>>
+  loadTasks: () => Promise<void>
+  // getById: (id: string | undefined) => Promise<Task | undefined>
   addTask: (task: Task) => Promise<void>
   updateTask: (taskToUpdate: Task) => Promise<void>
-  loadTasks: () => Promise<void>
   removeTask: (id: string) => Promise<void>
 }
 

@@ -1,3 +1,3 @@
 export const AppFooter = () => {
-  return <h1>AppFooter</h1>
+  return <footer className="col-span-full">AppFooter</footer>
 }

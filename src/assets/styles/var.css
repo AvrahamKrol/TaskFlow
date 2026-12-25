@@ -1,0 +1,7 @@
+:root {
+  --clr-hov-main: #e2e6f3;
+  --clr-border: #00ccffcd;
+  --clr-li-border: #00000024;
+
+  --gutter: max(24px, (100% - 1400px) / 2);
+}

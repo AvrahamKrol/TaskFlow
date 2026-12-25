@@ -5,7 +5,7 @@ const STORAGE_KEY = 'tasks'
 
 export const tasksService = {
   getTasks,
-  getTaskById,
+  // getTaskById,
   addTask,
   updateTask,
   removeTask,
@@ -20,10 +20,12 @@ function getTasks(): Promise<Task[]> {
   })
 }
 
-async function getTaskById(taskId: string): Promise<Task | undefined> {
-  const tasks = await getTasks()
-  return tasks.find((task) => task.id === taskId)
-}
+// async function getTaskById(
+//   taskId: string | undefined,
+// ): Promise<Task | undefined> {
+//   const tasks = await getTasks()
+//   return tasks.find((task) => task.id === taskId)
+// }
 
 async function addTask(newTask: Task): Promise<Task> {
   const tasks = await getTasks()

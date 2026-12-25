@@ -3,7 +3,7 @@ export interface Task {
   title: string
   desc: string
   status: TaskStatus
-  createdAt: Date
+  createdAt: number
   createdBy: string
   priority: TaskPriority
   tag: TaskTag

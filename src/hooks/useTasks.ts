@@ -1,20 +1,31 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import type { Task } from '../types/task.types'
 import { tasksService } from '../services/tasks.service.local'
 
 export function useTasks() {
   const [tasks, setTasks] = useState<Task[]>([])
 
-  useEffect(() => {
-    loadTasks()
+  const loadTasks = useCallback(async () => {
+    try {
+      const tasks = await tasksService.getTasks()
+      setTasks(tasks)
+    } catch (err) {
+      console.error(err)
+    }
   }, [])
 
-  async function loadTasks() {
-    return tasksService
-      .getTasks()
-      .then(setTasks)
-      .catch((err) => console.log(err))
-  }
+  useEffect(() => {
+    loadTasks()
+  }, [loadTasks])
+
+  // async function getById(id: string | undefined) {
+  //   try {
+  //     return await tasksService.getTaskById(id)
+  //   } catch (err) {
+  //     console.error(err)
+  //     throw err
+  //   }
+  // }
 
   async function addTask(newTask: Task): Promise<void> {
     try {
@@ -52,5 +63,5 @@ export function useTasks() {
     }
   }
 
-  return { tasks, setTasks, addTask, updateTask, removeTask, loadTasks }
+  return { tasks, loadTasks, addTask, updateTask, removeTask }
 }
