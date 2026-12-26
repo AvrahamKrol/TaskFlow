@@ -1,8 +1,31 @@
 import { useEffect, useRef, useState } from 'react'
+import { SquarePen, X, CalendarDays } from 'lucide-react'
 
 import { useTasksContext } from '../hooks/useTasksContext'
-import { makeId } from '../services/util.service'
+import { makeId, getFutureDate } from '../services/util.service'
+import { capitalize } from '../helpers'
 import type { Task } from '../types/task.types'
+
+const tagStyles: Record<
+  string,
+  { taskBg: string; tagBg: string; text: string }
+> = {
+  personal: {
+    taskBg: 'bg-(--clr-task-personal)',
+    tagBg: 'bg-(--clr-tag-personal)',
+    text: 'text-(--clr-text-personal)',
+  },
+  development: {
+    taskBg: 'bg-(--clr-task-development)',
+    tagBg: 'bg-(--clr-tag-development)',
+    text: 'text-(--clr-text-development)',
+  },
+  marketing: {
+    taskBg: 'bg-(--clr-task-marketing)',
+    tagBg: 'bg-(--clr-tag-marketing)',
+    text: 'text-(--clr-text-marketing)',
+  },
+}
 
 export const TaskList = () => {
   const { tasks, addTask, removeTask } = useTasksContext()
@@ -14,7 +37,8 @@ export const TaskList = () => {
   async function handleClick() {
     const newTask: Task = {
       id: makeId(),
-      title: 'New Task',
+      title:
+        'New Task  aosejfoiasenfoasineoifns w Task  aosejf w Task  aosejf w Task  aosejf w Task  aosejf w Task  aosejf',
       desc: 'The harder the easier',
       status: 'todo',
       createdAt: Date.now(),
@@ -59,6 +83,7 @@ export const TaskList = () => {
 
   return (
     <section className="grid py-5">
+      {/*//@Error message */}
       <div
         className={`grid overflow-hidden transition-[grid-template-rows] duration-300 ${
           isVisible ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
@@ -83,23 +108,42 @@ export const TaskList = () => {
       >
         {isLoading ? 'Adding' : 'Add Task'}
       </button>
-
-      <ul className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-4">
-        {tasks.map((task) => (
-          <li
-            key={task.id}
-            className="flex items-center justify-between border border-(--clr-li-border) p-2 shadow-[3px_3px_2px_var(--clr-li-border)]"
-          >
-            {task.id}
-
-            <button
-              className="text-[red] hover:bg-white"
-              onClick={() => handleRemove(task.id)}
+      {/* //@ tasks section */}
+      <ul className="columns-[250px] gap-4">
+        {tasks.map((task) => {
+          const styles = tagStyles[task.tag]
+          return (
+            <li
+              key={task.id}
+              className={`mb-4 break-inside-avoid rounded-lg p-2 flex flex-col justify-between border border-(--clr-li-border) shadow-[1px_1px_0_var(--clr-li-border)] ${styles.taskBg}`}
             >
-              x
-            </button>
-          </li>
-        ))}
+              <div className="actions-edit rounded-lg flex items-center justify-between">
+                <p
+                  className={`actions-text-tag text-[14px] ${styles.text ?? ''} ${styles.tagBg ?? ''} align-center border-(--clr-tag-${task.tag}) rounded-sm p-1`}
+                >
+                  #{capitalize(task.tag)}
+                </p>
+                <div className="actions-btns flex items-center gap-1">
+                  <button>
+                    <SquarePen size="20" />
+                  </button>
+                  <button onClick={() => handleRemove(task.id)}>
+                    <X size="20px" />
+                  </button>
+                </div>
+              </div>
+              <div className="task-title py-4">{task.title}</div>
+              <div className="team-time">
+                <div className="time-due flex items-center gap-1">
+                  <CalendarDays size="20px" />
+                  <span className={styles.text}>
+                    {getFutureDate(task.createdAt)}
+                  </span>
+                </div>
+              </div>
+            </li>
+          )
+        })}
       </ul>
     </section>
   )

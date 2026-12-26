@@ -2,6 +2,15 @@
   --clr-hov-main: #e2e6f3;
   --clr-border: #00ccffcd;
   --clr-li-border: #00000024;
+  --clr-task-personal: #fff1f1;
+  --clr-tag-personal: #ffb8b8;
+  --clr-text-personal: #d10000;
+  --clr-task-marketing: #e7ffdb;
+  --clr-tag-marketing: #b9ff94;
+  --clr-text-marketing: #3ba800;
+  --clr-task-development: #dfeffc;
+  --clr-tag-development: #addaff;
+  --clr-text-development: #0070cc;
 
   --gutter: max(24px, (100% - 1400px) / 2);
 }

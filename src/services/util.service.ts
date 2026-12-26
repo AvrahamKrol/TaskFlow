@@ -37,15 +37,27 @@ export function debounce(func: Function, timeout = 300) {
   }
 }
 
-export function getFutureDate(timestamp: number, days: number): string {
+export function getFutureDate(
+  timestamp: number = Date.now(),
+  days: number = 7,
+): string {
   const date = new Date(timestamp)
-  date.setDate(date.getDate() + days)
+  const day = date.getDate()
 
-  return date.toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
+  const suffix =
+    day >= 11 && day <= 13
+      ? 'th'
+      : { 1: 'st', 2: 'nd', 3: 'rd' }[day % 10] || 'th'
+
+  const month = date.toLocaleString('en-US', { month: 'long' })
+
+  const time = date.toLocaleTimeString('en-US', {
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true,
   })
+
+  return `${month} ${day}${suffix} at ${time}`
 }
 
 export function saveToStorage(key: string, value: Task[]): void {
